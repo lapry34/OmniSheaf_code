@@ -1,0 +1,51 @@
+name: GeDi_sweep
+program: main.py
+method: bayes
+metric:
+  name: avg_best_val_acc
+  goal: maximize
+parameters:
+  method:
+    value: "GeDi"
+  dropout:
+    distribution: categorical
+    values: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  lr:
+    distribution: categorical
+    values: [0.02, 0.01, 0.005, 0.001]
+  wd:
+    distribution: categorical
+    values: [0.0, 5e-5, 5e-4]
+  MLP_num_layers:
+    min: 1
+    max: 4
+  MLP_hidden:
+    values:
+    - 32
+    - 64
+    - 128
+    - 256
+    - 512
+  Classifier_num_layers:
+    value: 2
+  Classifier_hidden:
+    values:
+    - 32
+    - 64
+    - 128
+    - 256
+  other_complex:
+    values:
+    - 'false'
+    - 'true'
+  nconv:
+    min: 1
+    max: 3
+  epochs:
+    value: 500
+  early_stopping:
+    value: 200
+  runs:
+    value: 10
+  directed:
+    value: 'true'

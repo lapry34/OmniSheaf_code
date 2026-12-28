@@ -1,0 +1,109 @@
+OmniSheaf
+Copyright 2026 Gabriele Onorato
+
+This repository contains code under several licenses. Each file is under the
+license(s) of the section(s) that list it. Files not listed below (documentation,
+packaging and configuration files) are under the license of section 1.
+
+1. OmniSheaf code: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+   International (CC BY-NC-ND 4.0), see LICENSE. This covers:
+
+     omnisheaf/models/omnisheaf.py
+     omnisheaf/dataset_loaders/liftings.py
+     omnisheaf/experiments/
+     omnisheaf/configs/paper.json
+     omnisheaf/configs/base/Omni*.yaml
+     omnisheaf/reproduce.py
+     omnisheaf/sweep_utils.py
+     tests/
+
+   the OmniSheaf changes to omnisheaf/dataset_loaders/data_utils_undirected.py
+   (section 3.1) and the modifications made by the OmniSheaf authors to the files
+   of section 2.
+
+2. Code derived from "Directional Sheaf Hypergraph Networks" (DSHN),
+   https://github.com/EmaMule/DirectionalSheafHypergraphs, Copyright the DSHN
+   authors, licensed under the Apache License, Version 2.0, see LICENSE-DSHN.
+   This covers the remaining files under omnisheaf/: main.py, configs/apply_changes.py,
+   the DSHN sweep configurations in configs/base/ (GeDi, SheafGeDiDiagLight),
+   dataset_loaders/ (datasets_direction.py, data_utils_direction.py,
+   hypergraph_generation.py), models/ (all files except omnisheaf.py), src/ and the
+   directed datasets in data/original_data/.
+
+   Files modified by the OmniSheaf authors (each carries a notice at its top):
+     - code changes: main.py (OmniSheaf models, undirected benchmark,
+       restriction-map ablation, OS-Linear, liftings, cost logging), src/utils.py,
+       configs/apply_changes.py, dataset_loaders/datasets_direction.py,
+       dataset_loaders/data_utils_direction.py, models/__init__.py,
+       models/sheafhgcn.py;
+     - comment, docstring or line-ending changes only:
+       models/complex_utils/{complex_linear, complex_operators, complex_sparse,
+       normalized_linear}.py, models/sheaf_utils/{complex_orthogonal,
+       directed_sheaf_builders, directed_sheaf_layers, hgcn_sheaflaplacians,
+       real_sheaf_builders, real_sheaf_layers, utils}.py, models/sheafgedi.py,
+       models/sheafhgnn.py, src/laplacian_sparse.py.
+   All other files of this section are unmodified copies of the DSHN files; the
+   synthetic dataset directories were renamed from node:... to node_.... In
+   accordance with Section 4 of the Apache License, the original files remain
+   available under the Apache License from the repository above.
+
+3. Code that the DSHN files build on, whose original licenses and notices are
+   retained. The portions that originate from these projects remain under their
+   licenses; the changes made to them are under the license of the section that
+   lists the file.
+
+   3.1 AllSet, "You are AllSet: A Multiset Function Framework for Hypergraph
+       Neural Networks", https://github.com/jianhao2016/AllSet,
+       Copyright (c) 2022 Jianhao Peng, MIT License, see LICENSE-AllSet:
+         omnisheaf/dataset_loaders/data_utils_undirected.py
+             a port of load_citation_dataset and load_cornell_dataset
+             (src/load_other_datasets.py) and Add_Self_Loops (src/preprocessing.py),
+             as used by the Sheaf Hypergraph Networks code (3.5); the OmniSheaf
+             changes are under CC BY-NC-ND 4.0 (section 1)
+         omnisheaf/models/hgnn.py, and through ED-HNN (3.2) models/allset.py,
+         hcha.py, hnhn.py, hypergcn.py, mlp.py, unigcn2.py; parts of
+         models/sheaf_utils/utils.py and src/utils.py (section 2)
+
+   3.2 ED-HNN, "Equivariant Hypergraph Diffusion Neural Operators",
+       https://github.com/Graph-COM/ED-HNN, Copyright (c) 2022 Graph-COM,
+       MIT License, see LICENSE-EDHNN, through GeDi-HNN (3.3):
+         omnisheaf/models/edgnn.py, allset.py, hcha.py, hnhn.py, hypergcn.py,
+         hypernd.py, hypersage.py, legcn.py, mlp.py, unigcn2.py; parts of
+         models/sheaf_utils/utils.py, src/utils.py and
+         dataset_loaders/datasets_direction.py (section 2)
+
+   3.3 GeDi-HNN, https://github.com/Stefa1994/GeDi-HNN, Apache License,
+       Version 2.0 (same text as LICENSE-DSHN):
+         omnisheaf/models/gedihnn.py, phenonmnn.py, src/laplacian_sparse.py,
+         dataset_loaders/datasets_direction.py, dataset_loaders/data_utils_direction.py,
+         and the cocitation, mail and synthetic datasets in data/original_data/
+         (section 2)
+
+   3.4 Neural Sheaf Diffusion, https://github.com/twitter-research/neural-sheaf-diffusion,
+       Copyright 2022 Twitter, Inc., Apache License, Version 2.0:
+         omnisheaf/models/sheaf_utils/real_orthogonal.py (its header is kept)
+
+   3.5 Other work the DSHN files credit. The repositories below state no license;
+       they are credited here and no rights beyond those granted by their authors
+       are claimed:
+         Sheaf Hypergraph Networks, https://github.com/IuliaDuta/sheaf_HNN
+         (each of these files carries a notice that points to it):
+             omnisheaf/models/sheafhgnn.py, sheafhgcn.py, sheafgedi.py,
+             models/sheaf_utils/{hgcn_sheaflaplacians, real_sheaf_builders,
+             real_sheaf_layers, directed_sheaf_builders, utils}.py and
+             dataset_loaders/data_utils_undirected.py
+         PhenomNN, https://github.com/yxzwang/PhenomNN: omnisheaf/models/phenonmnn.py
+         CorrectAndSmooth, https://github.com/CUAI/CorrectAndSmooth: parts of
+             omnisheaf/models/mlp.py (credited in the file)
+       Smaller portions also come from HyperGCN (through AllSet, in
+       models/sheaf_utils/utils.py) and MagNet (https://github.com/matthew-hirn/magnet,
+       Apache License 2.0, in dataset_loaders/hypergraph_generation.py).
+
+assets/sheaf_figure.* is a figure of the paper and is distributed under the paper's license.
+
+Datasets. The files in AllSet_all_raw_data/ are the raw files released with AllSet
+(https://github.com/jianhao2016/AllSet), except senate-committees/ and congress-bills/,
+which come from the hypergraph datasets of Austin R. Benson
+(https://www.cs.cornell.edu/~arb/data/). The files in omnisheaf/data/original_data/
+come from DSHN and GeDi-HNN (sections 2 and 3.3). All datasets are subject to the
+terms of their original sources.

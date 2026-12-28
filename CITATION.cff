@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "OmniSheaf: Unifying Sheaf Hypergraph Networks via Efficient Universal Approximators"
+authors:
+  - family-names: Onorato
+    given-names: Gabriele
+    orcid: "https://orcid.org/0009-0005-4515-4171"
+  - family-names: Bastian
+    given-names: Nathaniel D.
+  - family-names: Restuccia
+    given-names: Francesco
+# License of the OmniSheaf code; third-party portions keep their own licenses (see NOTICE).
+license: CC-BY-NC-ND-4.0
+repository-code: "https://github.com/lapry34/OmniSheaf_code"
+url: "https://www.gabrieleonorato.com/OmniSheaf/"
+preferred-citation:
+  type: conference-paper
+  title: "OmniSheaf: Unifying Sheaf Hypergraph Networks via Efficient Universal Approximators"
+  authors:
+    - family-names: Onorato
+      given-names: Gabriele
+      orcid: "https://orcid.org/0009-0005-4515-4171"
+    - family-names: Bastian
+      given-names: Nathaniel D.
+    - family-names: Restuccia
+      given-names: Francesco
+  collection-title: "International Conference on Learning Representations"
+  conference:
+    name: "The Fifteenth International Conference on Learning Representations (ICLR 2027)"
+  year: 2027
+  url: "https://openreview.net/forum?id=mkkTktP6Y1"

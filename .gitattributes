@@ -1,0 +1,10 @@
+# Shell scripts must keep LF line endings to run on Linux, whatever the platform
+# they are checked out on.
+*.sh text eol=lf
+
+# Raw dataset text files: pin to LF so every checkout gets byte-identical content,
+# regardless of the platform's core.autocrlf.
+AllSet_all_raw_data/**/*.txt text eol=lf
+
+# Batch files must keep CRLF: cmd.exe mis-parses multi-line blocks with bare LF.
+*.bat text eol=crlf

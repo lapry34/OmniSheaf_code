@@ -1,0 +1,98 @@
+# Sweep protocol copied from DSHN (Directional Sheaf Hypergraph Networks, ICLR 2026,
+# Appendix D.3) and from DSHN's SheafGeDiDiag sweep configuration, so our models get exactly the
+# search freedom the reported baselines had. Only flags that models/omnisheaf.py reads
+# are swept. Omitted because OmniSheaf ignores them: dynamic_sheaf, sheaf_left_proj,
+# add_identity, sheaf_num_layers, sheaf_normtype, orthogonal_map, sheaf_special_head.
+# residual is NOT in that list -- omnisheaf.py reads args.residual for the per-layer
+# skip connection and main.py defaults it to false, so it has to be swept explicitly or
+# every trial silently trains without the skip that the DSHN baseline sweeps over.
+name: OmniCopreSheafTransformer_sweep
+program: main.py
+# The W&B agent hardcodes the trial interpreter to the literal string
+# "python", so trials would run whatever python is first on PATH. Export
+# OMNISHEAF_PYTHON="$(which python)" before `wandb agent` and this pins the trial to
+# it. If OMNISHEAF_PYTHON is unset the macro falls back to the literal name and the run
+# fails loudly, which beats silently training under the wrong environment.
+command:
+  - ${env}
+  - ${envvar:OMNISHEAF_PYTHON}
+  - ${program}
+  - ${args}
+method: random
+# Trial budget of Appendix D.2: 150 random trials per dataset.
+run_cap: 150
+metric:
+  name: avg_best_val_acc
+  goal: maximize
+# Prune trials whose run-1 validation accuracy is in the bottom third. main.py logs
+# avg_best_val_acc after every run, so the metric has a 10-point history to prune on.
+early_terminate:
+  type: hyperband
+  min_iter: 1
+  eta: 3
+parameters:
+  method:
+    distribution: categorical
+    values: ['OmniCopreSheafTransformerDiag', 'OmniCopreSheafTransformerGeneral']
+  d:
+    distribution: int_uniform
+    min: 1
+    max: 6
+  # PMA pooling only. d*MLP_hidden is always a multiple of 32, so 1/4/8 always divide it.
+  AllSet_num_heads:
+    distribution: categorical
+    values: [1, 4, 8]
+  All_num_layers:
+    distribution: int_uniform
+    min: 1
+    max: 5
+  MLP_num_layers:
+    distribution: categorical
+    values: [1, 2]
+  MLP_hidden:
+    distribution: categorical
+    values: [32, 64, 128, 256, 512]
+  Classifier_hidden:
+    distribution: categorical
+    values: [32, 64, 128, 256]
+  Classifier_num_layers:
+    value: 2
+  lr:
+    distribution: categorical
+    values: [0.02, 0.01, 0.005, 0.001]
+  wd:
+    distribution: categorical
+    values: [0.0, 5.0e-05, 5.0e-04]
+  dropout:
+    distribution: categorical
+    values: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  AllSet_input_norm:
+    distribution: categorical
+    values: ['true', 'false']
+  sheaf_dropout:
+    distribution: categorical
+    values: ['true', 'false']
+  # Per-layer skip connection, read by models/omnisheaf.py. main.py defaults it
+  # to false; DSHN's SheafGeDiDiag sweep sweeps it, so we sweep it too.
+  residual:
+    distribution: categorical
+    values: ['false', 'true']
+  sheaf_act:
+    distribution: categorical
+    values: ['sigmoid', 'tanh', 'none']
+  sheaf_pred_block:
+    distribution: constant
+    value: 'MLP_var3'
+  aggregate:
+    value: 'mean'
+  normalization:
+    value: 'ln'
+  # Every trial runs on the 10 splits.
+  runs:
+    value: 10
+  epochs:
+    value: 500
+  early_stopping:
+    value: 200
+  directed:
+    value: 'true'
